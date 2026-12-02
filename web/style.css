@@ -11,3 +11,12 @@
 .connection-witness p {margin:.4rem 0;max-width:56ch}
 .connection-witness button {min-height:44px; margin-top:.25rem}
 #selected-record {color:#23483e;font-weight:600}
+
+.source-plate{color-scheme:light;color:#223f36;background:#f6f5eb;border:1px solid #b3c3b6;border-radius:.3rem;max-width:42rem;padding:.65rem;font:500 .96rem/1.35 system-ui;overflow-wrap:anywhere}
+.source-ends{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.55rem;align-items:center;margin:.4rem 0}
+.source-ends b{font-size:1.6rem;color:#17695a}
+.source-node{border:1px solid #91a89c;background:#fffef8;padding:.42rem;min-width:0}
+.source-plate small{display:block;color:#4c6359;font-size:.8rem;line-height:1.4}
+.source-weight{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.5rem;padding:.27rem .45rem;border-bottom:1px solid #bcc9bc}
+.source-weight strong{font-variant-numeric:tabular-nums;color:#744809}
+.source-plate>.source-weight+small{margin-top:.4rem}

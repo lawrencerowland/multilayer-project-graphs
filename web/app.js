@@ -228,6 +228,28 @@
     return link;
   }
 
+  // The preview and inspector draw from the same rows as the edge.
+  function sourcePlate(edge,example=false){
+    const plate=element('div','source-plate');
+    const records=data.edgeRecords.filter(row=>row.edgeId===edge.id);
+    const ends=element('div','source-ends');
+    const name=id=>{
+      const n=nodes.get(id),node=element('div','source-node');
+      node.append(element('small','',layers.get(n.layer).label),element('strong','',n.label));
+      return node;
+    };
+    plate.append(element('small','',example?'Worked example':'Selected connection'));
+    ends.append(name(edge.source),element('b','',edge.directed?'→':'—'),name(edge.target));
+    plate.append(ends);
+    for(const record of records){
+      const line=element('div','source-weight');
+      line.append(element('span','',record.sourceRows.join(' · ')),element('strong','',String(record.weight)));
+      plate.append(line);
+    }
+    plate.append(element('small','',records.length+(records.length===1?' weight':' weights')+' · one drawn link · scale unknown'));
+    return plate;
+  }
+
   function renderInspector() {
     inspector.replaceChildren();
     if (state.edge) {
@@ -236,11 +258,7 @@
       const records = data.edgeRecords.filter(record => record.edgeId === edge.id);
       if (edge.weight === null) inspector.append(element('p', 'weight-notice', 'Two recorded weights, 0.7 and 0.9, remain unresolved. Both records are retained in the Python graph.'));
       inspector.append(element('h3', '', records.length === 1 ? 'Recorded weight' : 'Recorded weights'));
-      for (const record of records) {
-        const row = element('div', 'source-row');
-        row.append(element('strong', '', String(record.weight)), element('p', '', record.sourceRows.join(' · ')));
-        inspector.append(row);
-      }
+      inspector.append(sourcePlate(edge));
       inspector.append(element('p', 'inspection-copy', 'Units and scale were not specified. These values are available for inspection and are excluded from the displayed connection counts.'));
       const relation = element('div', 'source-row');
       relation.append(element('p', '', 'Original source names'), element('code', '', nodes.get(edge.source).sourceName + ' → ' + nodes.get(edge.target).sourceName));
@@ -327,6 +345,8 @@
     } else {
       receipt = 'Select a record in the graph or connection index to inspect the same source rows in either layout.';
     }
+    const preview=chosenEdge||data.edges.find(e=>e.source==='new_trains'&&e.target==='Safety_Board');
+    document.getElementById('record-pair').replaceChildren(sourcePlate(preview,!chosenEdge));
     document.getElementById('selected-record').textContent = mode + ' · ' + count + ' ' + receipt;
     document.getElementById('visible-count').textContent = `${model.nodes.length} of ${data.nodes.length} records · ${model.edges.length} of ${data.edges.length} connections`;
     document.getElementById('layout-caption').textContent = state.neighbourhood ? 'Adjacent records in either direction. The recorded arrows remain visible.' : state.layout === 'layered' ? 'Each record belongs to one layer. Links can stay within a layer or cross its boundary.' : 'The same records and directed links, placed in one plane. Select a record to recover its layer.';
